@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep jungle luxury palette */
+    --background: 40 20% 97%;
+    --foreground: 150 30% 10%;
+
+    --card: 40 25% 95%;
+    --card-foreground: 150 30% 10%;
+
+    --popover: 40 20% 97%;
+    --popover-foreground: 150 30% 10%;
+
+    --primary: 152 45% 22%;
+    --primary-foreground: 40 30% 95%;
+
+    --secondary: 30 35% 85%;
+    --secondary-foreground: 150 30% 15%;
+
+    --muted: 40 15% 90%;
+    --muted-foreground: 150 10% 45%;
+
+    --accent: 38 65% 55%;
+    --accent-foreground: 150 30% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 152 45% 22%;
+
+    --radius: 0.5rem;
+
+    /* Custom resort tokens */
+    --jungle: 152 45% 22%;
+    --jungle-light: 150 35% 35%;
+    --jungle-dark: 155 50% 12%;
+    --wood: 25 45% 35%;
+    --wood-light: 30 35% 55%;
+    --sand: 38 40% 88%;
+    --sand-dark: 35 30% 75%;
+    --gold: 38 65% 55%;
+    --gold-light: 42 70% 70%;
+    --cream: 40 30% 95%;
+    --charcoal: 150 20% 15%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-20 xl:px-32 lg:py-28;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(38 65% 55%), hsl(42 70% 70%), hsl(38 65% 55%));
+  }
+
+  .overlay-jungle {
+    @apply absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      hsla(155, 50%, 12%, 0.6) 0%,
+      hsla(152, 45%, 22%, 0.4) 40%,
+      hsla(155, 50%, 12%, 0.7) 100%
+    );
+  }
+
+  .overlay-dark {
+    @apply absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      hsla(150, 20%, 15%, 0.85) 0%,
+      hsla(150, 20%, 15%, 0.6) 50%,
+      hsla(150, 20%, 15%, 0.85) 100%
+    );
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md border;
+    background: hsla(40, 30%, 95%, 0.08);
+    border-color: hsla(40, 30%, 95%, 0.15);
+  }
+
+  .btn-primary-resort {
+    @apply inline-flex items-center justify-center px-8 py-4 font-body text-sm font-medium tracking-widest uppercase transition-all duration-300;
+    background: linear-gradient(135deg, hsl(38 65% 55%), hsl(42 70% 70%));
+    color: hsl(150 30% 10%);
+    letter-spacing: 0.15em;
+  }
+
+  .btn-primary-resort:hover {
+    background: linear-gradient(135deg, hsl(42 70% 70%), hsl(38 65% 55%));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px hsla(38, 65%, 55%, 0.35);
+  }
+
+  .btn-outline-resort {
+    @apply inline-flex items-center justify-center px-8 py-4 font-body text-sm font-medium tracking-widest uppercase transition-all duration-300 border;
+    border-color: hsla(40, 30%, 95%, 0.5);
+    color: hsl(40 30% 95%);
+    letter-spacing: 0.15em;
+  }
+
+  .btn-outline-resort:hover {
+    background: hsla(40, 30%, 95%, 0.1);
+    border-color: hsl(38 65% 55%);
+    color: hsl(38 65% 55%);
+  }
+
+  .amenity-icon {
+    @apply w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300;
+    background: hsla(152, 45%, 22%, 0.1);
+    color: hsl(152 45% 22%);
+  }
+
+  .amenity-icon:hover {
+    background: hsl(152 45% 22%);
+    color: hsl(40 30% 95%);
+  }
+
+  .divider-gold {
+    @apply w-16 h-px mx-auto;
+    background: linear-gradient(90deg, transparent, hsl(38 65% 55%), transparent);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
